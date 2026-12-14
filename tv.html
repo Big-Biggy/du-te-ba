@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DU-TE BĂ! – TV</title>
+<link rel="stylesheet" href="/common.css">
+<link rel="stylesheet" href="/tv.css">
+</head>
+<body>
+<div id="stage">
+  <!-- LOBBY: coperta + cod QR -->
+  <section id="lobby" class="screen">
+    <div class="lobby-cover"><img src="/img/coperta-landscape-opt.webp" alt="DU-TE BĂ! – Maidanu' de hârjoneală"></div>
+    <div class="lobby-side">
+      <div class="side-title">SCANEAZĂ ȘI INTRĂ PE MAIDAN!</div>
+      <div class="qr-box"><img id="qr" alt="Cod QR"></div>
+      <div class="wifi-box" id="wifi-box" style="display:none"><span>Conectează-te la Wi-Fi:</span><b id="wifi-name"></b></div>
+      <div class="url-box"><span>sau scrie în browser:</span><b id="phone-url">…</b></div>
+      <div class="ip-alt" id="ip-alt" style="display:none"><span id="ip-alt-list"></span><button type="button" id="ip-next" title="Tasta N">altă adresă (N)</button></div>
+      <div class="side-note">18+ · Doar pentru adulți</div>
+      <div class="lobby-bottom">
+        <div class="lb-head"><b id="lobby-count">0 jucători</b><span id="lobby-hint">Aceasta este varianta BETA a jocului, doar Biggy poate fi Admin. Din motive legale, fără el nu pornește jocul.</span></div>
+        <div id="lobby-players"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARENA: imaginea originală întreagă (scalată), info în dreapta și jos, fără să acopere arena -->
+  <section id="arena" class="screen">
+    <div id="board">
+      <img id="arena-img" src="/img/arena-48-opt.webp" alt="Arena DU-TE BĂ!">
+      <div class="hdr-val" id="hv-scor"></div>
+      <div class="hdr-val" id="hv-tura"></div>
+      <div class="hdr-val" id="hv-timp"></div>
+      <div id="glows"></div>
+      <div id="tokens"></div>
+      <div id="draw-panel">
+        <div class="dp-head"><span class="dp-live">● LIVE</span><span id="dp-title">DESENEAZĂ</span><span id="dp-who"></span></div>
+        <div class="dp-canvas-wrap"><canvas id="dp-canvas" width="1000" height="1000"></canvas></div>
+      </div>
+    </div>
+    <div id="strip"></div>
+    <aside id="side">
+      <div id="bonus-banner">RUNDĂ BONUS!<small>PARTIKIPĂ pentru toți</small></div>
+      <div id="side-teams"></div>
+      <div id="side-top"></div>
+      <div id="toasts"></div>
+    </aside>
+  </section>
+  <div id="popup"></div>
+  <div id="confetti"></div>
+  <footer id="footer"><span class="fx">★</span><span class="db">Designed by <b>Biggy</b></span><span class="fx">★</span></footer>
+  <div id="conn">Se conectează la server…</div>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/common.js"></script>
+<script src="/tv.js"></script>
+</body>
+</html>
