@@ -30,9 +30,16 @@
   // v3: adrese alternative pentru codul QR (dacă un telefon nu se poate conecta)
   var RETEA = null;
   function setRetea(n) {
-    if (!n || !n.candidati) return;
+    if (!n) return;
     RETEA = n;
     $('phone-url').textContent = String(n.phoneUrl || '').replace(/^http:\/\//, '');
+    // Online (fără candidati locali): folosim mereu /qr.svg
+    if (!n.candidati || n.candidati.length === 0) {
+      $('qr').src = '/qr.svg?t=' + Date.now();
+      $('wifi-box').style.display = 'none';
+      $('ip-alt').style.display = 'none';
+      return;
+    }
     $('qr').src = '/qr/' + encodeURIComponent(n.ip) + '.svg?t=' + Date.now();
     // v4: numele rețelei Wi-Fi pentru adresa aleasă (urmează tasta N); linia se ascunde dacă nu avem nume
     var nume = '';
