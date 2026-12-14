@@ -137,6 +137,15 @@ const ACTIONS = {
   choose: (pid, a) => game.choose(pid, a.mode),
   casti: (pid, a) => game.casti(pid, !!a.on),
   castiGata: (pid) => game.castiGata(pid),
+  claim: (pid, a) => game.claim(pid, a.via),
+  cancelClaim: (pid) => game.cancelClaim(pid),
+  vote: (pid, a) => game.vote(pid, !!a.ok),
+  giveUp: (pid) => game.giveUp(pid),
+  rate: (pid, a) => game.rate(pid, a.nota),
+  report: (pid, a) => game.report(pid, a.motiv),
+  feedback: (pid, a) => game.feedback(pid, a.text),
+  service: (pid, a) => game.setService(pid, a.key, a.on),
+  option: (pid, a) => game.setOption(pid, a.k, a.v),
   next: (pid) => game.next(pid),
   newGame: (pid) => game.newGame(pid)
 };
