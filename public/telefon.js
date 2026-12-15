@@ -91,7 +91,7 @@
     for (let i = 0; i < 5; i++) {
       const need = v.scrollHeight, have = v.clientHeight;
       if (need <= have + 1) break;
-      z = Math.max(0.5, z * have / need * 0.985);
+      z = Math.max(0.75, z * have / need * 0.99);
       v.style.zoom = z; v.style.height = (H / z) + 'px'; sizeFlex();
     }
     v.dataset.zoom = z.toFixed(3);
@@ -153,7 +153,7 @@
   function bonusBanner(r, small) {
     return r && r.bonus ? '<div class="bonus-ph' + (small ? ' sm' : '') + '">RUNDĂ BONUS!<small>PARTIKIPĂ pentru toți</small></div>' : '';
   }
-  function cardSlot(maxw) { return '<div class="cardwrap flexfit" id="cardslot" data-aspect="' + (390 / 700) + '" data-maxw="' + (maxw || 420) + '"></div>'; }
+  function cardSlot(maxw) { return '<div class="cardwrap flexfit" id="cardslot" data-aspect="' + (390 / 700) + '" data-maxw="' + (maxw || 760) + '"></div>'; }
   function viewGame() {
     const st = ST, r = st.round, ph = st.phase;
     if (ph === 'lobby') return ME.isAdmin ? viewBuilder() : viewLobbyWait();
@@ -182,14 +182,14 @@
     if (ph === 'choose') {
       if (amPerf) {
         h = bonusBanner(r, true) + '<div class="panel center tight"><span class="tag">Cartonaș Tip B</span><p>Alege modul: atinge un rând sau un buton. Cronometrul pornește după alegere.</p></div>' +
-          cardSlot() + '<div class="pickbtns">' +
+          cardSlot(800) + '<div class="pickbtns">' +
           ['MIMEAZĂ', 'DESENEAZĂ', 'EXPLICĂ'].map((m) => '<button class="btn ' + (m === 'MIMEAZĂ' ? 'red' : m === 'DESENEAZĂ' ? 'blue' : 'orange') + '" data-act="choose" data-mode="' + m + '">' + m + '</button>').join('') + '</div>';
       } else h = head + '<div class="panel center"><p><b>' + esc(r.performer) + '</b> a tras un cartonaș Tip B și alege modul: MIMEAZĂ, DESENEAZĂ sau EXPLICĂ.</p></div>';
       return { key, html: h };
     }
     if (ph === 'casti') return viewCasti(r, t, amPerf, mine, head, key);
     if (ph === 'countdown') {
-      if (amPerf) h = bonusBanner(r, true) + '<div class="mega-wait"><div class="tag">Pornim în…</div><div class="big js-cd">' + r.countdown + '</div></div>' + cardSlot();
+      if (amPerf) h = bonusBanner(r, true) + '<div class="mega-wait"><div class="tag">Pornim în…</div><div class="big js-cd">' + r.countdown + '</div></div>' + cardSlot(800);
       else h = head + '<div class="mega-wait">' + U.modeBadge(r.mode) + '<div class="big js-cd">' + r.countdown + '</div><p>' + (r.bonus ? 'RUNDĂ BONUS – pregătiți PARTIKIPĂ!' : r.toti ? 'TOȚI JOACĂ – pregătiți PARTIKIPĂ!' : mine ? 'Echipa ta ghicește!' : 'Ghicește ' + esc(t.nume) + '.') + '</p></div>';
       return { key, html: h };
     }
@@ -251,7 +251,7 @@
     if (amPerf) {
       h = bonusBanner(r, true) + (c && r.mode === 'FREDONEAZĂ' ? stopSingHtml(r) : '') + claimHtml(r, amPerf) + timerHtml();
       if (r.mode === 'FREDONEAZĂ' && r.casti === 'on') h += ytSlotHtml(c ? '⏸ Melodia e pe pauză cât se validează răspunsul.' : '🎧 Melodia cântă în căști. Cântă odată cu ea! <button class="linkbtn" data-act="ytPlay">Nu se aude? ▶ Pornește melodia</button>');
-      h += cardSlot();
+      h += cardSlot(800);
       if (r.mode === 'DESENEAZĂ') h += '<button class="btn blue" data-act="drawOpen">✏️ ÎNAPOI LA DESEN</button>';
       h += '<p class="center muted l hint">' + (r.toti ? (r.bonus ? 'RUNDĂ BONUS: ' : 'TOȚI JOACĂ: ') + 'oricine poate apăsa PARTIKIPĂ.' : r.solo ? 'Joci singur(ă): orice adversar poate ghici. Nu spune cuvântul!' : 'Ghicește doar echipa ta. Nu spune cuvântul de pe cartonaș!') + '</p>';
       h += '<button class="btn ghost" data-act="giveUp">Ne dăm bătuți</button>';
@@ -300,7 +300,7 @@
     (o.moves || []).filter((m) => m.tip === 'impins').forEach((m) => { h += '<p>⬅️ ' + esc(team(m.teamId).nume) + ' a fost împinsă înapoi la ' + (m.to === 0 ? 'START' : m.to) + '.</p>'; });
     h += '</div>';
     if (up && up.bonus && nt) h += '<div class="bonus-ph sm">URMEAZĂ RUNDA BONUS!<small>tot ' + esc(nt.nume) + ' · PARTIKIPĂ pentru toți</small></div>';
-    if (r.card) h += cardSlot(250);
+    if (r.card) h += cardSlot(400);
     const rate = !ME.isPerformer && r.mode;
     if (r.card || rate) {
       h += '<div class="resrow">' + (rate ? '<div class="ratebox in"><span>Notează-l pe ' + esc(r.performer) + '</span>' + starsHtml(r) + '</div>' : '<div style="flex:1"></div>');

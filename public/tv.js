@@ -272,7 +272,7 @@
   function setAspect(a) {
     a = +a || 1; if (Math.abs(a - curAspect) < 0.001) return; curAspect = a;
     // zona de desen pe TV: maxim 940×700 (coordonatele arenei), cu proporțiile ecranului de pe telefon
-    var W = 940, H = 700, w = W, h = W / a; if (h > H) { h = H; w = H * a; }
+    var W = 1700, H = 980, w = W, h = W / a; if (h > H) { h = H; w = H * a; }
     cv.width = Math.round(1000 * Math.min(1, a)); cv.height = Math.round(1000 * Math.min(1, 1 / a));
     cv.style.width = Math.round(w) + 'px'; cv.style.height = Math.round(h) + 'px';
     clearCanvas(); strokes.forEach(paint);
